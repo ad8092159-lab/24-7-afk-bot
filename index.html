@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Made By Sorvexxa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rubik:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --void: #08050d;
+        --void-2: #0f0a1a;
+        --panel: #150f22;
+        --panel-border: #2c1f45;
+        --violet: #a855f7;
+        --violet-bright: #c084fc;
+        --violet-dim: #6d28d9;
+        --ash: #7d6fa3;
+        --text: #ece7f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 50% 18%, rgba(168,85,247,0.16), transparent 55%), var(--void);
+        color: var(--text);
+        font-family: 'Rubik', -apple-system, Roboto, sans-serif;
+        padding: 20px 16px 40px;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    .brand { text-align: center; margin-bottom: 6px; }
+    .brand h1 {
+        font-family: 'Metal Mania', cursive;
+        font-size: 34px;
+        margin: 0;
+        color: var(--violet-bright);
+        text-shadow: 0 0 6px rgba(192,132,252,0.9), 0 0 18px rgba(168,85,247,0.7), 0 0 34px rgba(109,40,217,0.5);
+        animation: flicker 5.5s infinite;
+    }
+    .brand .tag { font-size: 11px; letter-spacing: 3px; color: var(--ash); text-transform: uppercase; margin-top: 2px; }
+
+    @keyframes flicker {
+        0%, 3%, 6%, 100% { opacity: 1; } 4% { opacity: 0.55; } 5% { opacity: 0.9; }
+        41% { opacity: 1; } 42% { opacity: 0.6; } 43% { opacity: 1; }
+    }
+
+    .card {
+        background: linear-gradient(180deg, var(--panel), var(--void-2));
+        border: 1px solid var(--panel-border);
+        border-radius: 14px;
+        padding: 18px;
+        margin-top: 16px;
+        box-shadow: 0 0 40px rgba(88,28,135,0.15) inset, 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    label { display: block; margin-top: 12px; font-size: 12px; letter-spacing: 0.4px; color: var(--ash); text-transform: uppercase; }
+    label:first-child { margin-top: 0; }
+
+    input {
+        width: 100%; padding: 11px 12px; margin-top: 6px; border-radius: 8px;
+        border: 1px solid var(--panel-border); background: var(--void); color: var(--text);
+        font-family: 'Rubik', sans-serif; font-size: 15px; outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input::placeholder { color: #46395f; }
+    input:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(168,85,247,0.25); }
+
+    .buttons { display: flex; gap: 10px; margin-top: 16px; }
+    button {
+        position: relative; flex: 1; padding: 12px; border: none; border-radius: 10px;
+        font-family: 'Rubik', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.4px;
+        cursor: pointer; overflow: hidden; color: #fff; transition: transform 0.12s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn-start { background: linear-gradient(135deg, var(--violet), var(--violet-dim)); box-shadow: 0 0 18px rgba(168,85,247,0.45); }
+    .btn-stop { background: linear-gradient(135deg, #4a2166, #2a1240); box-shadow: 0 0 10px rgba(124,45,90,0.3); }
+    .btn-send { background: linear-gradient(135deg, var(--violet), var(--violet-dim)); box-shadow: 0 0 14px rgba(168,85,247,0.4); }
+    .btn-remove { background: transparent; border: 1px solid #4a2166; color: #a98fc9; flex: none; padding: 8px 14px; font-size: 12px; }
+    .btn-add { background: linear-gradient(135deg, var(--violet-dim), #3b1a63); box-shadow: 0 0 14px rgba(109,40,217,0.4); }
+
+    .ripple { position: absolute; inset: 0; border-radius: 10px; pointer-events: none; }
+    .power-up .ripple::before {
+        content: ""; position: absolute; inset: -4px; border-radius: 12px;
+        border: 2px solid var(--violet-bright); opacity: 1; animation: ringOut 0.7s ease-out forwards;
+    }
+    @keyframes ringOut { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
+    .power-down .ripple::before {
+        content: ""; position: absolute; inset: 0; border-radius: 10px; background: #000; opacity: 0;
+        animation: flashDim 0.5s ease-out forwards;
+    }
+    @keyframes flashDim { 0% { opacity: 0.6; } 100% { opacity: 0; } }
+
+    .bot-header { display: flex; justify-content: space-between; align-items: center; }
+    .bot-name { font-weight: 700; font-size: 16px; color: var(--violet-bright); }
+    .bot-addr { font-size: 11px; color: var(--ash); margin-top: 2px; }
+
+    .status-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--ash); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #4a3f66; transition: all 0.3s ease; }
+    .dot.running { background: var(--violet-bright); box-shadow: 0 0 8px var(--violet), 0 0 16px var(--violet); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    #log {
+        margin-top: 16px; background: #050308; border: 1px solid var(--panel-border); border-radius: 10px;
+        padding: 12px; height: 260px; overflow-y: auto; font-family: 'JetBrains Mono', monospace;
+        font-size: 11px; line-height: 1.5; color: #b9a9dd; white-space: pre-wrap;
+    }
+
+    .footer { text-align: center; font-size: 11px; color: #4a3f66; margin-top: 16px; letter-spacing: 1px; }
+    .empty-note { font-size: 13px; color: var(--ash); text-align: center; padding: 6px 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .brand h1 { animation: none; }
+        .dot.running { animation: none; }
+        .power-up .ripple::before, .power-down .ripple::before { animation: none; display: none; }
+    }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <div class="brand">
+        <h1>SORVEXXA</h1>
+        <div class="tag">Made By Sorvexxa</div>
+    </div>
+
+    <!-- Add-bot form -->
+    <div class="card">
+        <label>Server IP / Address</label>
+        <input id="newHost" placeholder="e.g. myserver.aternos.me">
+
+        <label>Port</label>
+        <input id="newPort" placeholder="25565" value="25565">
+
+        <label>Bot Username (must be unique per bot)</label>
+        <input id="newUsername" placeholder="e.g. Sweetie">
+
+        <label>In-game /login or /register password (optional)</label>
+        <input id="newPassword" placeholder="leave blank if not needed">
+
+        <div class="buttons">
+            <button class="btn-add" id="addBtn" onclick="addBot()">
+                <span class="ripple"></span>
+                + Add Bot
+            </button>
+        </div>
+    </div>
+
+    <!-- Bot cards get inserted here -->
+    <div id="botList"></div>
+
+    <div id="log"></div>
+
+    <div class="footer">MADE BY SORVEXXA</div>
+</div>
+
+<script>
+let knownIds = []; // tracks which bot ids are currently rendered, so we only rebuild the list when it actually changes
+
+function playAnim(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), 700);
+}
+
+async function addBot() {
+    const host = document.getElementById('newHost').value.trim();
+    const port = document.getElementById('newPort').value.trim();
+    const username = document.getElementById('newUsername').value.trim();
+    const password = document.getElementById('newPassword').value.trim();
+
+    if (!host || !username) {
+        alert('Please enter at least the server IP and a bot username.');
+        return;
+    }
+
+    playAnim(document.getElementById('addBtn'), 'power-up');
+
+    const res = await fetch('/bots', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ host, port, username, password })
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+        alert(data.error || 'Could not add bot.');
+        return;
+    }
+
+    document.getElementById('newHost').value = '';
+    document.getElementById('newUsername').value = '';
+    document.getElementById('newPassword').value = '';
+    knownIds = []; // force a rebuild so the new card appears
+    refreshBots();
+}
+
+async function startBotById(id) {
+    playAnim(document.getElementById('start-' + cssSafe(id)), 'power-up');
+    await fetch(`/bots/${encodeURIComponent(id)}/start`, { method: 'POST' });
+    refreshBots();
+}
+
+async function stopBotById(id) {
+    playAnim(document.getElementById('stop-' + cssSafe(id)), 'power-down');
+    await fetch(`/bots/${encodeURIComponent(id)}/stop`, { method: 'POST' });
+    refreshBots();
+}
+
+async function removeBotById(id) {
+    if (!confirm(`Remove bot "${id}"? This stops it if running.`)) return;
+    await fetch(`/bots/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    knownIds = [];
+    refreshBots();
+}
+
+async function sendOwnerCommand(id) {
+    const input = document.getElementById('cmd-' + cssSafe(id));
+    const text = input.value.trim();
+    if (!text) return;
+
+    playAnim(document.getElementById('send-' + cssSafe(id)), 'power-up');
+
+    await fetch(`/bots/${encodeURIComponent(id)}/command`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+    });
+    input.value = '';
+}
+
+function cssSafe(id) {
+    return id.replace(/[^a-zA-Z0-9]/g, '_');
+}
+
+function botCardHtml(b) {
+    const safe = cssSafe(b.id);
+    return `
+    <div class="card" id="card-${safe}">
+        <div class="bot-header">
+            <div>
+                <div class="bot-name">${escapeHtml(b.username)}</div>
+                <div class="bot-addr">${escapeHtml(b.host)}:${escapeHtml(String(b.port))}</div>
+            </div>
+            <button class="btn-remove" onclick="removeBotById('${escapeJs(b.id)}')">Remove</button>
+        </div>
+
+        <div class="buttons">
+            <button class="btn-start" id="start-${safe}" onclick="startBotById('${escapeJs(b.id)}')">
+                <span class="ripple"></span>Start
+            </button>
+            <button class="btn-stop" id="stop-${safe}" onclick="stopBotById('${escapeJs(b.id)}')">
+                <span class="ripple"></span>Stop
+            </button>
+        </div>
+
+        <div class="status-row">
+            <div class="dot ${b.running ? 'running' : ''}" id="dot-${safe}"></div>
+            <span id="statustext-${safe}">${b.running ? 'Running' : 'Stopped'}</span>
+        </div>
+
+        <label>Owner Console</label>
+        <input id="cmd-${safe}" placeholder="e.g. say hello, jump, come to Sorvexxa"
+               onkeydown="if(event.key==='Enter') sendOwnerCommand('${escapeJs(b.id)}')">
+        <div class="buttons">
+            <button class="btn-send" id="send-${safe}" onclick="sendOwnerCommand('${escapeJs(b.id)}')">
+                <span class="ripple"></span>Send
+            </button>
+        </div>
+    </div>`;
+}
+
+function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeJs(str) {
+    return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+async function refreshBots() {
+    const res = await fetch('/bots');
+    const data = await res.json();
+    const bots = data.bots || [];
+    const ids = bots.map(b => b.id).sort().join(',');
+
+    if (ids !== knownIds.join(',')) {
+        // The set of bots changed - rebuild the whole list.
+        document.getElementById('botList').innerHTML =
+            bots.length ? bots.map(botCardHtml).join('') : '<div class="empty-note">No bots added yet - add one above.</div>';
+        knownIds = bots.map(b => b.id).sort();
+    } else {
+        // Same bots as before - just update each one's status in place,
+        // so we don't wipe out anything being typed in an Owner Console box.
+        bots.forEach(b => {
+            const safe = cssSafe(b.id);
+            const dot = document.getElementById('dot-' + safe);
+            const text = document.getElementById('statustext-' + safe);
+            if (dot) dot.classList.toggle('running', b.running);
+            if (text) text.textContent = b.running ? 'Running' : 'Stopped';
+        });
+    }
+}
+
+async function refreshLog() {
+    const res = await fetch('/chatlog');
+    const data = await res.json();
+    const box = document.getElementById('log');
+    const wasAtBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 10;
+    box.textContent = data.lines.join('\n');
+    if (wasAtBottom) box.scrollTop = box.scrollHeight;
+}
+
+refreshBots();
+refreshLog();
+setInterval(refreshBots, 3000);
+setInterval(refreshLog, 2000);
+</script>
+
+</body>
+</html>
